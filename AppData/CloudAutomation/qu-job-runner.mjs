@@ -25,16 +25,17 @@ if (process.argv[2] === 'claim') {
   let success = false;
   let error = 'Export failed.';
   try {
+    await fs.rm('.qu-export-error.txt', { force: true });
     await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, ['qu-cloud-export-and-import.mjs'], {
-        stdio: 'inherit', env: { ...process.env, QU_TRIGGER_TYPE: claim.triggerType },
+        stdio: 'inherit', env: { ...process.env, QU_TRIGGER_TYPE: claim.triggerType, QU_EXPORT_ERROR_FILE: '.qu-export-error.txt' },
       });
       child.once('error', reject);
       child.once('exit', code => code === 0 ? resolve() : reject(new Error(`QU export failed (exit ${code}). See workflow diagnostics.`)));
     });
     success = true;
   } catch (reason) {
-    error = reason.message;
+    error = await fs.readFile('.qu-export-error.txt', 'utf8').catch(() => reason.message);
   }
   await api({ action: 'finish', ...claim, success, error: success ? undefined : error });
   await fs.unlink(statePath);

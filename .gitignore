@@ -70,3 +70,7 @@ yarn-error.log*
 *.tmp
 *.bak
 *.old
+
+# Transient export worker state
+.qu-worker-claim.json
+.qu-export-error.txt

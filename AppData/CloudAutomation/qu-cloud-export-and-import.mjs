@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { assertQuResponse } from './qu-response-check.mjs';
 
 const settings = {
   exportMode: (process.env.QU_EXPORT_MODE || 'terminals').toLowerCase(),
@@ -206,7 +207,7 @@ async function ensureTerminalPage(page) {
     await loginIfNeeded(page);
     await dismissBlockingModals(page);
     if (await isActionsReady(page)) return;
-    await page.goto(settings.quUrl, { waitUntil: 'domcontentloaded', timeout: settings.timeoutMs });
+    assertQuResponse(await page.goto(settings.quUrl, { waitUntil: 'domcontentloaded', timeout: settings.timeoutMs }));
   }
   await waitForLoginOrActions(page);
   await dismissBlockingModals(page);
@@ -222,7 +223,7 @@ async function exportCsv() {
   page.setDefaultTimeout(settings.timeoutMs);
 
   try {
-    await page.goto(settings.quUrl, { waitUntil: 'domcontentloaded', timeout: settings.timeoutMs });
+    assertQuResponse(await page.goto(settings.quUrl, { waitUntil: 'domcontentloaded', timeout: settings.timeoutMs }));
     await ensureTerminalPage(page);
 
     await clickFirst(page, [
@@ -272,5 +273,10 @@ async function importIntoWebApp(csvPath) {
   console.log(`Web app updated: ${payload.htmlUrl || 'latest report generated'}`);
 }
 
-const csvPath = await exportCsv();
-await importIntoWebApp(csvPath);
+try {
+  const csvPath = await exportCsv();
+  await importIntoWebApp(csvPath);
+} catch (error) {
+  if (process.env.QU_EXPORT_ERROR_FILE) await fs.writeFile(process.env.QU_EXPORT_ERROR_FILE, String(error.message), { mode: 0o600 });
+  throw error;
+}
