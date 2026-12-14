@@ -1,6 +1,6 @@
 # Release Notes
 
-Current application version: `v007.09`
+Current application version: `v008.00`
 
 Version sequence: `v001.01` through `v001.09`, then `v002.00`, followed by
 `v002.00` through `v002.09`, then `v003.00` through `v003.09`, then `v004.00`
@@ -15,6 +15,7 @@ Newest releases are listed first.
 
 | Version | Release Date And Time | Type | Title | Description | Status |
 | --- | --- | --- | --- | --- | --- |
+| v008.00 | December 14, 2026 EST | Improvement | Manual CSV Import API Logs | Added terminal upload logging and labeled both terminal and Store Information uploads Manual Import, including uploader, imported row counts, duration, and success or failure. | Released |
 | v007.09 | December 14, 2026 EST | Bug Fix | QU EI Retrieval and Schedule Repair | Connected manual retrieval buttons and saved Eastern-time schedules to a protected export queue. Success requires an actual nonempty import; export failures and worker timeouts are logged. | Released |
 | v007.08 | August 14, 2026 15:32 EST | Improvement | Offline POS Store Scorecard Metric | Added a dedicated POS Terminals Offline card to the Store Device Health Scorecard so searched stores immediately show how many expected POS terminals are absent from the latest collected snapshot. | Released |
 | v007.07 | August 13, 2026 17:23 EST | Bug Fix | GitHub CSV Import Authentication Repair | Updated both QU EI GitHub Actions imports to send the IONOS-compatible protected token header, restoring automatic Terminal and Store Information CSV history updates after successful QU EI exports. Added a regression test to keep the required authentication headers in future releases. | Released |

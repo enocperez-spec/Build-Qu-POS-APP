@@ -596,6 +596,14 @@ const FEATURE_RELEASES = [
         type: "Bug Fix",
         status: "Released",
     },
+    {
+        version: "v008.00",
+        releasedAt: "December 14, 2026 EST",
+        title: "Manual CSV Import API Logs",
+        description: "Terminal and Store Information CSV uploads now appear in API Logs as Manual Import, with uploader, imported record counts, duration, and success or failure status.",
+        type: "Improvement",
+        status: "Released",
+    },
 ];
 
 const APP_VERSION = FEATURE_RELEASES[FEATURE_RELEASES.length - 1].version;
@@ -2888,7 +2896,7 @@ function apiLogsPanel() {
             <div class="settings-actions-heading">
                 <div>
                     <h2>API Logs</h2>
-                    <p class="subtle">Newest QU EI terminal and store retrieval activity appears first.</p>
+                    <p class="subtle">Newest QU EI exports and manual CSV imports appear first.</p>
                 </div>
                 <div class="row-actions">
                     <button class="btn primary" data-retrieve-job="qu_ei_terminals_csv" type="button">Retrieve Terminals</button>

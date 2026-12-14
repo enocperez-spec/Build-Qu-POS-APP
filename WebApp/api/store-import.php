@@ -34,7 +34,7 @@ try {
         throw new RuntimeException('A QU EI store data retrieval is already running.');
     }
     $lockAcquired = true;
-    $logId = Database::startApiLog($pdo, 'Manual', $actingUser, 1, Database::JOB_STORES);
+    $logId = Database::startApiLog($pdo, 'Manual Import', $actingUser, 1, Database::JOB_STORES);
 
     $rows = CsvReader::read($_FILES['storeCsv']['tmp_name']);
     if (count($rows) === 0) {
