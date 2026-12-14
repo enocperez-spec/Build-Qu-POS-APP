@@ -58,7 +58,7 @@ alerts, and historical comparisons.
 
 ## Release Notes
 
-The current application version is `v007.08`.
+The current application version is `v007.09`.
 
 Release history is tracked in [docs/FEATURE_RELEASES.md](docs/FEATURE_RELEASES.md).
 Every completed request receives the next version number and remains available
@@ -113,3 +113,7 @@ Useful local checks:
 node --check .\WebApp\assets\app.js
 Get-ChildItem -Path .\WebApp -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 ```
+
+### Export worker scheduling
+
+Manual retrieval buttons queue real exports instead of recording empty successes. Each workflow polls the protected worker endpoint about every five minutes and runs only when a manual request or saved Eastern-time schedule is due. Success requires a confirmed nonempty CSV import; failed or abandoned runs are reported as failed. GitHub may delay scheduled polling. Public repositories can have scheduled workflows disabled after 60 days without repository activity; monitor Actions and re-enable them when necessary. No QU or GitHub credentials are exposed to the browser.

@@ -924,7 +924,7 @@ final class Database
         return (int)$pdo->lastInsertId();
     }
 
-    public static function finishApiLog(PDO $pdo, int $id, string $status, array $stats = [], string $jobKey = self::JOB_TERMINALS): void
+    public static function finishApiLog(PDO $pdo, int $id, string $status, array $stats = [], string $jobKey = self::JOB_TERMINALS, ?int $scheduleId = null): void
     {
         self::initialize($pdo);
         $statement = $pdo->prepare(
@@ -953,8 +953,9 @@ final class Database
             ':completed_at' => date('Y-m-d H:i:s'),
         ]);
         $pdo->prepare(
-            "UPDATE api_schedules SET last_run_at = :last_run_at, last_status = :last_status, updated_at = :updated_at WHERE job_key = :job_key"
+            "UPDATE api_schedules SET last_run_at = :last_run_at, last_status = :last_status, updated_at = :updated_at WHERE job_key = :job_key AND id = :schedule_id"
         )->execute([
+            ':schedule_id' => $scheduleId,
             ':job_key' => self::apiJob($jobKey)['key'],
             ':last_run_at' => date('Y-m-d H:i:s'),
             ':last_status' => $status,

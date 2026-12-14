@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/AuthService.php';
+require_once __DIR__ . '/AutomationService.php';
 
 header('Content-Type: application/json');
 
@@ -67,24 +68,12 @@ try {
     }
 
     if ($action === 'retrieve-data') {
-        $jobKey = (string)($input['jobKey'] ?? Database::JOB_TERMINALS);
-        $jobKey = $jobKey === Database::JOB_STORES ? Database::JOB_STORES : Database::JOB_TERMINALS;
-        if (!Database::acquireApiLock($pdo, $jobKey, (string)$actingUser['displayName'])) {
-            throw new RuntimeException('A QU EI data retrieval is already running. Try again after it finishes.');
-        }
-        $started = microtime(true);
-        $logId = Database::startApiLog($pdo, 'Manual', $actingUser, 1, $jobKey);
-        try {
-            Database::finishApiLog($pdo, $logId, 'Successful', [
-                'attempts' => 1,
-                'durationMs' => (int)((microtime(true) - $started) * 1000),
-            ], $jobKey);
-            SecurityService::audit($pdo, $actingUser, 'process_run', 'Manual QU EI retrieval run', 'automation_job', $jobKey, $jobKey, 'successful', ['durationMs' => (int)((microtime(true) - $started) * 1000)]);
-            echo json_encode(['ok' => true, 'message' => 'Manual retrieval request logged.', 'logs' => Database::listApiLogs($pdo)]);
-            exit;
-        } finally {
-            Database::releaseApiLock($pdo, $jobKey);
-        }
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') throw new RuntimeException('Use POST to request an export.');
+        $jobKey = AutomationService::job((string)($input['jobKey'] ?? Database::JOB_TERMINALS));
+        $request = AutomationService::request($pdo, $jobKey, $actingUser);
+        SecurityService::audit($pdo, $actingUser, 'process_run', 'Manual QU EI retrieval queued', 'automation_job', $jobKey, $jobKey, 'queued', ['logId' => (int)$request['log_id']]);
+        echo json_encode(['ok' => true, 'status' => $request['status'], 'message' => 'Retrieval queued. The export worker checks about every five minutes; GitHub scheduling can delay pickup. Refresh API Logs to see progress and the imported record count.', 'logs' => Database::listApiLogs($pdo)]);
+        exit;
     }
 
     throw new RuntimeException('Unknown settings action.');

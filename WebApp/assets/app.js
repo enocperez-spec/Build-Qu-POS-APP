@@ -588,6 +588,14 @@ const FEATURE_RELEASES = [
         type: "Improvement",
         status: "Released",
     },
+    {
+        version: "v007.09",
+        releasedAt: "December 14, 2026 EST",
+        title: "QU EI Retrieval and Schedule Repair",
+        description: "Connected manual retrieval and saved Eastern-time schedules to the export worker. Requests remain queued until picked up, success requires a nonempty import, and failures are recorded.",
+        type: "Bug Fix",
+        status: "Released",
+    },
 ];
 
 const APP_VERSION = FEATURE_RELEASES[FEATURE_RELEASES.length - 1].version;
@@ -2953,7 +2961,7 @@ function apiTimesPanel() {
             <div class="settings-actions-heading">
                 <div>
                     <h2>API Call Times</h2>
-                    <p class="subtle">Manage QU EI schedules in America/New_York time.</p>
+                    <p class="subtle">Manage QU EI schedules in America/New_York time. The worker checks about every five minutes; GitHub scheduling can delay runs.</p>
                 </div>
                 <form id="addScheduleForm" class="inline-form">
                     <select class="text-input" id="newScheduleJob">

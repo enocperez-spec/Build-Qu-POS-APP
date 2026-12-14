@@ -3,51 +3,56 @@ name: QU Admin Store Information Export
 on:
   workflow_dispatch:
   schedule:
-    # GitHub Actions schedules use UTC. These are the default 8 AM and 2 PM Eastern
-    # daylight-saving windows; editable app schedules are stored in the database.
-    - cron: "0 12,18 * * *"
+    # Poll the protected queue; saved app schedules determine which exports are due.
+    - cron: "3-58/5 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qu-export-stores
+  cancel-in-progress: false
 
 jobs:
   export-and-import:
-    name: Export QU stores and update database
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: AppData/CloudAutomation
+    env:
+      QU_EXPORT_MODE: stores
+      QU_APP_IMPORT_TOKEN: ${{ secrets.QU_APP_IMPORT_TOKEN }}
+      QU_EXPORT_ARTIFACT_DIR: artifacts
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - name: Claim queued or scheduled export
+        id: claim
+        run: node qu-job-runner.mjs claim
+      - uses: actions/setup-node@v4
+        if: steps.claim.outputs.claimed == 'true'
         with:
           node-version: "22"
-
       - name: Install automation dependencies
+        if: steps.claim.outputs.claimed == 'true'
         run: npm install
-        working-directory: AppData/CloudAutomation
-
-      - name: Install Chromium for Playwright
+      - name: Install Chromium
+        if: steps.claim.outputs.claimed == 'true'
         run: npx playwright install --with-deps chromium
-        working-directory: AppData/CloudAutomation
-
-      - name: Export QU Admin store CSV and import into web app
-        run: npm run export-and-import
-        working-directory: AppData/CloudAutomation
+      - name: Export and import claimed job
+        if: steps.claim.outputs.claimed == 'true'
+        run: node qu-job-runner.mjs run
         env:
-          QU_EXPORT_MODE: stores
-          QU_ADMIN_URL: https://admin.qubeyond.com/configuration/stores/
           QU_ADMIN_USER: ${{ secrets.QU_ADMIN_USER }}
           QU_ADMIN_PASS: ${{ secrets.QU_ADMIN_PASS }}
-          QU_APP_IMPORT_URL: https://quposapp.qupostech.com/api/cloud-store-import.php
-          QU_APP_IMPORT_TOKEN: ${{ secrets.QU_APP_IMPORT_TOKEN }}
-          QU_TRIGGER_TYPE: ${{ github.event_name == 'workflow_dispatch' && 'Manual' || 'Scheduled' }}
-          QU_EXPORT_ARTIFACT_DIR: artifacts
-
+      - name: Record worker failure
+        if: failure() && steps.claim.outputs.claimed == 'true'
+        run: node qu-job-runner.mjs fail
       - name: Upload failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: qu-admin-store-export-diagnostics
+          name: qu-admin-stores-export-diagnostics
           path: AppData/CloudAutomation/artifacts/
           if-no-files-found: ignore
           retention-days: 7

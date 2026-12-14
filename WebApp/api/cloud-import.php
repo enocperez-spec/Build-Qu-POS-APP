@@ -65,6 +65,9 @@ try {
     $logId = Database::startApiLog($pdo, $triggerType === 'Manual' ? 'Manual' : 'Scheduled', null, max(1, $attempts));
 
     $result = ReportService::generate($_FILES['currentCsv'], null, dirname(__DIR__), $pdo);
+    if ((int)($result['report']['summary']['posAppTerminals'] ?? 0) <= 0) {
+        throw new RuntimeException('The terminal export contains no POS terminal records.');
+    }
     Database::saveReport($pdo, $result);
     $records = (int)($result['report']['summary']['posAppTerminals'] ?? 0);
     Database::finishApiLog($pdo, $logId, 'Successful', [
