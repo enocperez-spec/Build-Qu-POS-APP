@@ -604,6 +604,14 @@ const FEATURE_RELEASES = [
         type: "Improvement",
         status: "Released",
     },
+    {
+        version: "v008.01",
+        releasedAt: "December 14, 2026 EST",
+        title: "QuBox Dashboard",
+        description: "Added brand-level QuBox availability, version breakdowns, searchable device details, verified QU EI store links, filters, CSV export, automatic refresh, and Eastern-time data freshness.",
+        type: "Feature",
+        status: "Released",
+    },
 ];
 
 const APP_VERSION = FEATURE_RELEASES[FEATURE_RELEASES.length - 1].version;
@@ -698,8 +706,8 @@ function canAccess(section) {
     if (!state.user) return false;
     if (state.user.role === "admin") return true;
     const fallback = {
-        tech: { dashboard: true, reports: true, upload: true, alerts: true, device_health: true, store_health: true, settings: false },
-        read_only: { dashboard: true, reports: true, upload: false, alerts: true, device_health: true, store_health: true, settings: false },
+        tech: { dashboard: true, reports: true, upload: true, alerts: true, device_health: true, store_health: true, qubox_dashboard: true, settings: false },
+        read_only: { dashboard: true, reports: true, upload: false, alerts: true, device_health: true, store_health: true, qubox_dashboard: true, settings: false },
     };
     return !!(state.user.permissions?.[section] ?? fallback[state.user.role]?.[section]);
 }
@@ -728,6 +736,7 @@ function navClass(page) {
 }
 
 function shell(content, page = state.currentPage || "dashboard") {
+    if (page !== "quboxDashboard" && typeof stopQuBoxRefresh === "function") stopQuBoxRefresh();
     state.currentPage = page;
     const uploadNav = canAccess("upload") ? `<button class="${navClass("upload")}" id="uploadNavBtn">Upload CSV</button>` : "";
     const settingsNav = canManageSettings() ? `<button class="${navClass("settings")}" id="settingsNavBtn">Settings</button>` : "";
@@ -741,6 +750,7 @@ function shell(content, page = state.currentPage || "dashboard") {
                 ${canAccess("alerts") ? `<button class="${navClass("alerts")}" id="alertsNavBtn">Alerts</button>` : ""}
                 ${canAccess("device_health") ? `<button class="${navClass("deviceHealth")}" id="deviceHealthNavBtn">Device Health</button>` : ""}
                 ${canAccess("store_health") ? `<button class="${navClass("storeHealth")}" id="storeHealthNavBtn">Store Health</button>` : ""}
+                ${canAccess("qubox_dashboard") ? `<button class="${navClass("quboxDashboard")}" id="quboxDashboardNavBtn">QuBox Dashboard</button>` : ""}
                 ${settingsNav}
             </aside>
             <main class="main">${content}${footer()}</main>
@@ -1310,6 +1320,7 @@ function bindShell() {
     document.getElementById("alertsNavBtn")?.addEventListener("click", renderAlertsPage);
     document.getElementById("deviceHealthNavBtn")?.addEventListener("click", renderDeviceHealthPage);
     document.getElementById("storeHealthNavBtn")?.addEventListener("click", renderStoreHealthPage);
+    document.getElementById("quboxDashboardNavBtn")?.addEventListener("click", renderQuBoxDashboard);
     document.getElementById("settingsNavBtn")?.addEventListener("click", () => renderSettings("security"));
     bindFooter();
 }
@@ -2458,6 +2469,7 @@ function renderReleaseNotes(returnPage = state.currentPage || "dashboard") {
 }
 
 function navigateToPage(page) {
+    if (page === "quboxDashboard") { renderQuBoxDashboard(); return; }
     if (page === "reports") {
         loadReports();
         return;

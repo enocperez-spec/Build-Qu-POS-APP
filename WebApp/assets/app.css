@@ -2516,3 +2516,53 @@ details.version-detail summary span {
 @media (prefers-reduced-motion: reduce) {
     .health-loading-ring { animation: none; }
 }
+
+/* QuBox Dashboard */
+.qb-page { display:grid; gap:18px; min-width:0; }
+.qb-heading,.qb-section-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+.qb-heading h2 { font-size:28px; margin:0 0 8px; }
+.qb-heading p { margin:0; }
+.qb-panel { padding:22px; min-width:0; }
+.qb-section-heading { margin-bottom:16px; }
+.qb-section-heading h3 { margin:0; color:var(--yellow); font-size:18px; }
+.qb-auto { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
+.qb-auto input { accent-color:var(--cyan); width:17px; height:17px; }
+.qb-data-note { padding:14px 18px; background:rgba(35,199,255,.07); border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:13px; line-height:1.7; }
+.qb-data-note.qb-stale { border-color:var(--orange); color:#ffd59a; }
+.qb-message { min-height:20px; color:var(--muted); font-size:13px; }
+.qb-message.qb-error { color:var(--red); }
+.qb-summary { min-width:680px; }
+.qb-summary th:first-child { width:32%; }
+.qb-summary td { font-variant-numeric:tabular-nums; }
+.qb-summary tbody td:nth-child(3) .qb-count { color:var(--green); }
+.qb-summary tbody td:nth-child(4) .qb-count { color:var(--red); }
+.qb-summary tfoot { background:rgba(35,199,255,.08); border-top:2px solid var(--line); font-weight:800; }
+.qb-count,.qb-sort { border:0; background:transparent; color:var(--cyan); cursor:pointer; padding:5px 2px; font:inherit; text-align:left; }
+.qb-count:hover,.qb-sort:hover { text-decoration:underline; }
+.qb-count:focus-visible,.qb-sort:focus-visible,.qb-version-chip:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+.qb-method { font-size:12px; line-height:1.65; margin:14px 0 0; }
+.qb-filters { display:grid; grid-template-columns:repeat(4,minmax(130px,1fr)) minmax(220px,1.6fr); gap:12px; margin-bottom:18px; }
+.qb-filters label { font-size:12px; color:var(--muted); font-weight:700; }
+.qb-filters .text-input { margin:7px 0 0; min-height:44px; padding:10px 12px; font-size:13px; }
+.qb-versions { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0; margin-bottom:20px; }
+.qb-versions h4 { margin:0 0 16px; font-size:15px; }
+.qb-version-group { display:grid; grid-template-columns:165px 1fr; align-items:start; gap:12px; margin-bottom:10px; }
+.qb-version-group > strong { font-size:13px; padding-top:8px; }
+.qb-version-group > div { display:flex; gap:8px; flex-wrap:wrap; }
+.qb-version-chip { display:inline-flex; gap:12px; align-items:center; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg-2); color:var(--muted); font-size:12px; cursor:pointer; }
+.qb-version-chip b { color:var(--cyan); }
+.qb-version-chip:hover { border-color:var(--cyan); }
+.qb-details { min-width:1480px; font-size:13px; }
+.qb-details td { vertical-align:top; }
+.qb-details td:nth-child(3) { min-width:190px; }
+.qb-details td:nth-child(9) { min-width:190px; font-variant-numeric:tabular-nums; }
+.qb-details a { white-space:nowrap; color:var(--cyan); }
+.qb-status { display:inline-flex; gap:7px; align-items:center; font-weight:700; white-space:nowrap; }
+.qb-status::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+.qb-live { color:var(--green); }.qb-down { color:var(--red); }
+.qb-version { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.qb-block { display:block; margin-top:5px; }
+.qb-pagination { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; color:var(--muted); font-size:13px; }
+.qb-pagination .btn { min-height:36px; padding:8px 14px; }
+@media(max-width:1200px) { .qb-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .qb-search { grid-column:1/-1; } }
+@media(max-width:650px) { .qb-panel { padding:15px; } .qb-heading { align-items:stretch; } .qb-heading .row-actions { width:100%; } .qb-auto { flex-basis:100%; } .qb-filters { grid-template-columns:1fr; } .qb-version-group { grid-template-columns:1fr; gap:6px; } .qb-pagination { align-items:stretch; flex-direction:column; } }

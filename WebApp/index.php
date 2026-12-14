@@ -23,6 +23,7 @@ $bootstrapJson = json_encode(
 <body>
     <div id="app" data-qu-bootstrap="<?= htmlspecialchars($bootstrapJson, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"></div>
     <script src="assets/qrcode.min.js?v=<?= htmlspecialchars($assetVersion('assets/qrcode.min.js'), ENT_QUOTES) ?>"></script>
+    <script src="assets/qubox-dashboard.js?v=<?= htmlspecialchars($assetVersion('assets/qubox-dashboard.js'), ENT_QUOTES) ?>"></script>
     <script src="assets/app.js?v=<?= htmlspecialchars($assetVersion('assets/app.js'), ENT_QUOTES) ?>"></script>
 </body>
 </html>

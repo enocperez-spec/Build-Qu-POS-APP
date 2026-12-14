@@ -58,7 +58,7 @@ alerts, and historical comparisons.
 
 ## Release Notes
 
-The current application version is `v008.00`.
+The current application version is `v008.01`.
 
 Release history is tracked in [docs/FEATURE_RELEASES.md](docs/FEATURE_RELEASES.md).
 Every completed request receives the next version number and remains available
@@ -117,3 +117,7 @@ Get-ChildItem -Path .\WebApp -Recurse -Filter *.php | ForEach-Object { php -l $_
 ### Export worker scheduling
 
 Manual retrieval buttons queue real exports instead of recording empty successes. Each workflow polls the protected worker endpoint about every five minutes and runs only when a manual request or saved Eastern-time schedule is due. Success requires a confirmed nonempty CSV import; failed or abandoned runs are reported as failed. GitHub may delay scheduled polling. Public repositories can have scheduled workflows disabled after 60 days without repository activity; monitor Actions and re-enable them when necessary. No QU or GitHub credentials are exposed to the browser.
+
+## QuBox Dashboard
+
+The QuBox Dashboard summarizes all brands from the latest imported terminal data and the existing 30-day device inventory. Live requires presence in the latest snapshot and communication within 48 hours. Store operational status is shown separately. Missing expected QuBoxes are included and labeled. Availability percentages are current Live / total, with co-brand membership counted per brand and fleet totals deduplicated. CSV export includes all filtered rows, not only the current page. Refresh checks saved data every 60 seconds while the page is visible; data collection still depends on successful CSV imports. QU links use only the verified Id column from Store Information, never Store Number. Administrators can manage access in User Roles.

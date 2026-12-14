@@ -31,6 +31,9 @@ jobs:
       - name: Device health calculation tests
         run: php tests/device_health_calculation_test.php
 
+      - name: QuBox dashboard calculation tests
+        run: php tests/qubox_dashboard_test.php
+
       - name: Security service tests
         run: php tests/security_service_test.php
 
@@ -42,3 +45,23 @@ jobs:
 
       - name: Cloud automation authentication tests
         run: node tests/cloud_automation_test.js
+
+
+  qubox-browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser test dependencies
+        run: npm install
+        working-directory: AppData/CloudAutomation
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: AppData/CloudAutomation
+      - name: QuBox browser interaction tests
+        run: node tests/qubox_dashboard_browser_test.cjs

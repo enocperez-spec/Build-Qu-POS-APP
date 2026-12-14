@@ -13,6 +13,11 @@ final class DeviceHealthService
     private const STATUS_CRITICAL = 'C';
     private const STATUS_OFFLINE = 'O';
 
+    public static function snapshotModel(PDO $pdo): array
+    {
+        return self::loadModel($pdo, self::DEFAULT_DAYS);
+    }
+
     public static function dashboard(PDO $pdo, array $filters = [], int $days = self::DEFAULT_DAYS): array
     {
         $model = self::loadModel($pdo, $days);
