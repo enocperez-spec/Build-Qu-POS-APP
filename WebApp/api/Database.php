@@ -348,12 +348,12 @@ final class Database
     {
         return [
             ['key' => self::SECTION_DASHBOARD, 'label' => 'Dashboard'],
-            ['key' => self::SECTION_REPORTS, 'label' => 'View Reports'],
-            ['key' => self::SECTION_UPLOAD, 'label' => 'Upload CSV'],
-            ['key' => self::SECTION_ALERTS, 'label' => 'Alerts'],
+            ['key' => self::SECTION_QUBOX, 'label' => 'QuBox Dashboard'],
+            ['key' => self::SECTION_ALERTS, 'label' => 'Alerts Dashboard'],
             ['key' => self::SECTION_DEVICE_HEALTH, 'label' => 'Device Health'],
             ['key' => self::SECTION_STORE_HEALTH, 'label' => 'Store Health'],
-            ['key' => self::SECTION_QUBOX, 'label' => 'QuBox Dashboard'],
+            ['key' => self::SECTION_REPORTS, 'label' => 'View Reports'],
+            ['key' => self::SECTION_UPLOAD, 'label' => 'Upload CSV'],
             ['key' => self::SECTION_SETTINGS, 'label' => 'Settings'],
         ];
     }

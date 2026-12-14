@@ -15,4 +15,6 @@ foreach (Database::roles() as $role) {
     }
 }
 
+$expected = ['Dashboard', 'QuBox Dashboard', 'Alerts Dashboard', 'Device Health', 'Store Health', 'View Reports', 'Upload CSV', 'Settings'];
+if (array_column(Database::navigationSections(), 'label') !== $expected) throw new RuntimeException('Navigation labels and permission-section order must stay consistent.');
 echo "Role permission tests passed.\n";

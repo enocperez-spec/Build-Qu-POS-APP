@@ -1,6 +1,6 @@
 # Release Notes
 
-Current application version: `v008.01`
+Current application version: `v008.02`
 
 Version sequence: `v001.01` through `v001.09`, then `v002.00`, followed by
 `v002.00` through `v002.09`, then `v003.00` through `v003.09`, then `v004.00`
@@ -15,6 +15,7 @@ Newest releases are listed first.
 
 | Version | Release Date And Time | Type | Title | Description | Status |
 | --- | --- | --- | --- | --- | --- |
+| v008.02 | December 14, 2026 EST | Improvement | Sidebar Navigation Update | Reordered the shared sidebar, renamed Alerts Dashboard across page, report, and permission labels, added a QuBox icon, and added a persistent accessible navigation toggle. | Released |
 | v008.01 | December 14, 2026 EST | Feature | QuBox Dashboard | Added brand availability, QuBox version distribution, searchable store and device details, verified internal-ID QU EI links, health and store-status filters, CSV export, and automatic refresh with Eastern-time data freshness. | Released |
 | v008.00 | December 14, 2026 EST | Improvement | Manual CSV Import API Logs | Added terminal upload logging and labeled both terminal and Store Information uploads Manual Import, including uploader, imported row counts, duration, and success or failure. | Released |
 | v007.09 | December 14, 2026 EST | Bug Fix | QU EI Retrieval and Schedule Repair | Connected manual retrieval buttons and saved Eastern-time schedules to a protected export queue. Success requires an actual nonempty import; export failures and worker timeouts are logged. | Released |

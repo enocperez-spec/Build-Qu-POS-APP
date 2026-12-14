@@ -2566,3 +2566,13 @@ details.version-detail summary span {
 .qb-pagination .btn { min-height:36px; padding:8px 14px; }
 @media(max-width:1200px) { .qb-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .qb-search { grid-column:1/-1; } }
 @media(max-width:650px) { .qb-panel { padding:15px; } .qb-heading { align-items:stretch; } .qb-heading .row-actions { width:100%; } .qb-auto { flex-basis:100%; } .qb-filters { grid-template-columns:1fr; } .qb-version-group { grid-template-columns:1fr; gap:6px; } .qb-pagination { align-items:stretch; flex-direction:column; } }
+
+/* Shared sidebar controls */
+.nav-qubox-icon { width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.sidebar-toggle { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin:0 0 18px; border:1px solid var(--line); border-radius:8px; background:var(--bg-2); color:var(--muted); padding:8px 12px; font:inherit; font-size:12px; cursor:pointer; }
+.sidebar-toggle svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.sidebar-toggle:hover { color:var(--cyan); border-color:var(--cyan); }
+.sidebar-toggle:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+.app-shell.sidebar-collapsed { grid-template-columns:minmax(0,1fr); }
+.app-shell.sidebar-collapsed .sidebar { display:none; }
+.alerts-page-heading { margin:0 0 18px; color:var(--yellow); }

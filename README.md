@@ -58,7 +58,7 @@ alerts, and historical comparisons.
 
 ## Release Notes
 
-The current application version is `v008.01`.
+The current application version is `v008.02`.
 
 Release history is tracked in [docs/FEATURE_RELEASES.md](docs/FEATURE_RELEASES.md).
 Every completed request receives the next version number and remains available
@@ -121,3 +121,5 @@ Manual retrieval buttons queue real exports instead of recording empty successes
 ## QuBox Dashboard
 
 The QuBox Dashboard summarizes all brands from the latest imported terminal data and the existing 30-day device inventory. Live requires presence in the latest snapshot and communication within 48 hours. Store operational status is shown separately. Missing expected QuBoxes are included and labeled. Availability percentages are current Live / total, with co-brand membership counted per brand and fleet totals deduplicated. CSV export includes all filtered rows, not only the current page. Refresh checks saved data every 60 seconds while the page is visible; data collection still depends on successful CSV imports. QU links use only the verified Id column from Store Information, never Store Number. Administrators can manage access in User Roles.
+
+Sidebar order: Dashboard, QuBox Dashboard, Alerts Dashboard, Device Health, Store Health, View Reports, Upload CSV, Settings. Navigation visibility continues to follow existing permission keys. The shared navigation toggle remembers its collapsed state on the device.

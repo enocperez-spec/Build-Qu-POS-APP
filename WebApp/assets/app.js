@@ -612,6 +612,14 @@ const FEATURE_RELEASES = [
         type: "Feature",
         status: "Released",
     },
+    {
+        version: "v008.02",
+        releasedAt: "December 14, 2026 EST",
+        title: "Sidebar Navigation Update",
+        description: "Reordered navigation, renamed Alerts Dashboard across page and report labels, added a QuBox icon, and introduced a persistent accessible sidebar toggle.",
+        type: "Improvement",
+        status: "Released",
+    },
 ];
 
 const APP_VERSION = FEATURE_RELEASES[FEATURE_RELEASES.length - 1].version;
@@ -735,25 +743,39 @@ function navClass(page) {
     return `nav-item nav-button${state.currentPage === page ? " active" : ""}`;
 }
 
+let sidebarCollapsed = false;
+try { sidebarCollapsed = localStorage.getItem("qu-sidebar-collapsed") === "true"; } catch {}
+function sidebarToggle() {
+    return `<button type="button" class="sidebar-toggle" id="sidebarToggleBtn" aria-controls="appSidebar" aria-expanded="${!sidebarCollapsed}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${sidebarCollapsed ? "Show navigation" : "Hide navigation"}</span></button>`;
+}
+function toggleSidebar() {
+    sidebarCollapsed = !sidebarCollapsed;
+    try { localStorage.setItem("qu-sidebar-collapsed", String(sidebarCollapsed)); } catch {}
+    document.querySelector(".app-shell")?.classList.toggle("sidebar-collapsed", sidebarCollapsed);
+    const button = document.getElementById("sidebarToggleBtn");
+    if (button) { button.setAttribute("aria-expanded", String(!sidebarCollapsed)); button.querySelector("span").textContent = sidebarCollapsed ? "Show navigation" : "Hide navigation"; }
+}
+
 function shell(content, page = state.currentPage || "dashboard") {
     if (page !== "quboxDashboard" && typeof stopQuBoxRefresh === "function") stopQuBoxRefresh();
     state.currentPage = page;
+    document.title = ({ dashboard: "Dashboard", quboxDashboard: "QuBox Dashboard", alerts: "Alerts Dashboard", deviceHealth: "Device Health", storeHealth: "Store Health", reports: "View Reports", upload: "Upload CSV", settings: "Settings", releaseNotes: "Release Notes" }[page] || "Dashboard") + " | QU POS Application Version Tools";
     const uploadNav = canAccess("upload") ? `<button class="${navClass("upload")}" id="uploadNavBtn">Upload CSV</button>` : "";
     const settingsNav = canManageSettings() ? `<button class="${navClass("settings")}" id="settingsNavBtn">Settings</button>` : "";
     return `
-        <div class="app-shell">
-            <aside class="sidebar">
+        <div class="app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}">
+            <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
                 <img class="brand-logo" src="assets/goto-foods-white-logo.png" alt="GoTo Foods">
                 ${canAccess("dashboard") ? `<button class="${navClass("dashboard")}" id="dashboardNavBtn">Dashboard</button>` : ""}
-                ${canAccess("reports") ? `<button class="${navClass("reports")}" id="reportsNavBtn">View Reports</button>` : ""}
-                ${uploadNav}
-                ${canAccess("alerts") ? `<button class="${navClass("alerts")}" id="alertsNavBtn">Alerts</button>` : ""}
+                ${canAccess("qubox_dashboard") ? `<button class="${navClass("quboxDashboard")}" id="quboxDashboardNavBtn"><svg class="nav-qubox-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5v8l-9 5-9-5V8Z M3 8l9 5 9-5 M12 13v8"/></svg><span>QuBox Dashboard</span></button>` : ""}
+                ${canAccess("alerts") ? `<button class="${navClass("alerts")}" id="alertsNavBtn">Alerts Dashboard</button>` : ""}
                 ${canAccess("device_health") ? `<button class="${navClass("deviceHealth")}" id="deviceHealthNavBtn">Device Health</button>` : ""}
                 ${canAccess("store_health") ? `<button class="${navClass("storeHealth")}" id="storeHealthNavBtn">Store Health</button>` : ""}
-                ${canAccess("qubox_dashboard") ? `<button class="${navClass("quboxDashboard")}" id="quboxDashboardNavBtn">QuBox Dashboard</button>` : ""}
+                ${canAccess("reports") ? `<button class="${navClass("reports")}" id="reportsNavBtn">View Reports</button>` : ""}
+                ${uploadNav}
                 ${settingsNav}
             </aside>
-            <main class="main">${content}${footer()}</main>
+            <main class="main">${sidebarToggle()}${content}${footer()}</main>
         </div>`;
 }
 
@@ -1313,6 +1335,7 @@ async function submitTwoFactor(event) {
 }
 
 function bindShell() {
+    document.getElementById("sidebarToggleBtn")?.addEventListener("click", toggleSidebar);
     document.getElementById("logoutBtn")?.addEventListener("click", logout);
     document.getElementById("reportsNavBtn")?.addEventListener("click", loadReports);
     document.getElementById("dashboardNavBtn")?.addEventListener("click", renderHome);
@@ -2421,7 +2444,7 @@ function formatHealthDate(value) {
 async function renderAlertsPage() {
     state.currentPage = "alerts";
     state.activeTab = "alerts";
-    app.innerHTML = shell(header() + `<div id="reportMount"><section class="empty" style="margin-top:18px;">Loading alerts...</section></div>`, "alerts");
+    app.innerHTML = shell(header() + `<h2 class="alerts-page-heading">Alerts Dashboard</h2><div id="reportMount"><section class="empty" style="margin-top:18px;">Loading Alerts Dashboard...</section></div>`, "alerts");
     bindShell();
     await loadLatestReport();
     state.activeTab = "alerts";
@@ -3219,7 +3242,7 @@ function reportView(report, options = {}) {
             <div class="tabs">
                 <button class="tab-btn${state.activeTab === "current" ? " active" : ""}" data-tab="current">Current Versions</button>
                 <button class="tab-btn${state.activeTab === "stores" ? " active" : ""}" data-tab="stores">Stores Version Report</button>
-                <button class="tab-btn${state.activeTab === "alerts" ? " active" : ""}" data-tab="alerts">Alerts</button>
+                <button class="tab-btn${state.activeTab === "alerts" ? " active" : ""}" data-tab="alerts">Alerts Dashboard</button>
                 <button class="tab-btn${state.activeTab === "qubox-down" ? " active" : ""}" data-tab="qubox-down">QuBox Down</button>
                 ${comparisonTab}
             </div>
